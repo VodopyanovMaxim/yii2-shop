@@ -10,8 +10,13 @@ use yii\helpers\Html;
 
 $itemsLeft = [
     [
-        'label' => 'Login/Sign Up',
-        'url' => ['/site/login'],
+        'label' => 'Login',
+        'url' => ['/user/security/login'],
+        'visible' => Yii::$app->user->isGuest,
+    ],
+    [
+        'label' => 'Sign Up',
+        'url' => ['/user/registration/register'],
         'visible' => Yii::$app->user->isGuest,
     ],
     [
@@ -20,11 +25,11 @@ $itemsLeft = [
         'visible' => !Yii::$app->user->isGuest,
     ],
     [
-        'label' => '',
-        'url' => ['/site/logout'],
+        'label' => '<i class="bi bi-door-open"></i>',
+        'url' => ['/user/security/logout'],
         'linkOptions' => [
             'data-method' => 'post',
-            'class' => 'nav-link logout bi bi-door-open text-danger d-flex align-items-center',
+            'class' => 'nav-link logout text-danger d-flex align-items-center',
         ],
         'visible' => !Yii::$app->user->isGuest,
     ],
