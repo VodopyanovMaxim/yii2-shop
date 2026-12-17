@@ -95,7 +95,7 @@ use yii\widgets\ActiveForm;
                         </h2>
                         <p>ID: <?= $subcategory->id ?></p>
                     </div>
-                    <div class="ms-auto">
+                    <div class="ms-auto product-tail">
                         <span>Category</span>
                         <p>
                             <?= Html::encode($subcategory->category->name ?? 'Unknown') ?>

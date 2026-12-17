@@ -23,17 +23,17 @@ use yii\helpers\Html;
                                     <?= Html::encode($order->address) ?>
                                 </p>
                             </div>
-                            <div class="ms-auto">
+                            <div class="ms-auto product-tail">
                                 <span>Status</span>
                                 <p><?= Html::encode($order->status) ?></p>
                             </div>
-                            <div>
+                            <div class="product-tail">
                                 <span>Date sent</span>
                                 <p>
                                     <?= $order->created_at ? Yii::$app->formatter->asDate($order->created_at, 'php:d.m.Y') : 'n/a' ?>
                                 </p>
                             </div>
-                            <div>
+                            <div class="product-tail">
                                 <span>Date received</span>
                                 <p>
                                     <?= $order->finished_at ? Yii::$app->formatter->asDate($order->finished_at, 'php:d.m.Y') : 'n/a' ?>
