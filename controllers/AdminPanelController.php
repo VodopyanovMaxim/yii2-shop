@@ -8,9 +8,27 @@ use app\models\Category;
 use app\models\Subcategory;
 use Yii;
 use app\models\Product;
+use yii\filters\AccessControl;
 
 class AdminPanelController extends Controller
 {
+    public function behaviors(): array
+        {
+            return [
+                'access' => [
+                    'class' => AccessControl::class,
+                    'rules' => [
+                        [
+                            'allow' => true,
+                            'matchCallback' => function ($rule, $action) {
+                                return !Yii::$app->user->isGuest && (bool) Yii::$app->user->identity->is_admin;
+                            },
+                        ],
+                    ],
+                ],
+            ];
+        }
+
     public function actionProducts()
     {
         $products = Product::find()->all();
