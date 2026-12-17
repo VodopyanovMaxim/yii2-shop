@@ -78,3 +78,4 @@ if (YII_ENV_DEV) {
 }
 
 return $config;
+ //'allowedIPs' => ['127.0.0.1', '::1'],
