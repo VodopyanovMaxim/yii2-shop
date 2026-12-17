@@ -13,7 +13,18 @@ $config = [
         '@npm'   => '@vendor/npm-asset',
         '@tests' => '@app/tests',
     ],
+    'controllerMap' => [
+        'migrate' => [
+            'class' => yii\console\controllers\MigrateController::class,
+            'migrationNamespaces' => [
+                'Da\User\Migration',
+            ],
+        ],
+    ],
     'components' => [
+        'authManager' => [
+            'class' => yii\rbac\DbManager::class,
+        ],
         'cache' => [
             'class' => \yii\caching\FileCache::class,
         ],
