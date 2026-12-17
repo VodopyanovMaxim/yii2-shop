@@ -150,7 +150,7 @@ class CartController extends Controller
         /* Підрахунок */
         $itemsTotal = 0;
         foreach ($cartItems as $item) {
-            if ($item->stock_quantity < 1) {
+            if ($item->product->stock_quantity < 1) {
                 Yii::$app->session->setFlash(
                     'error',
                     'Cannot checkout: "' . $item->product->title . '" is out of stock. Remove item from cart or await stock replenishment.'
