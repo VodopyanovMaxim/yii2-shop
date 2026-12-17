@@ -17,7 +17,6 @@ $statuses = [
 <div class="two-column-page">
     <?= $this->render('/layouts/_sidebar') ?>
     <main class="catalog-content">
-        <h2>Process Package</h2>
         <div class="product-list">
             <?php if (empty($orders)): ?>
                 <div>
