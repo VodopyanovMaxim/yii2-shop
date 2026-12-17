@@ -64,6 +64,7 @@ class CatalogController extends Controller
             'selectedCategories' => $selectedCategories,
             'minPrice' => $minPrice,
             'maxPrice' => $maxPrice,
+            'search' => $search,
         ]);
     }
 }

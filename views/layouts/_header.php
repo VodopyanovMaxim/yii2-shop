@@ -49,7 +49,7 @@ $itemsLeft = [
             'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top hom-button']
         ],
     ) ?>
-    
+
     <?= Html::beginForm(['/catalog/index'], 'get', [
         'class' => 'searchbar-wrap',
     ]) ?>
@@ -58,6 +58,15 @@ $itemsLeft = [
             'type' => 'search',
             'placeholder' => 'Search products...',
         ]) ?>
+
+        <?php foreach ((array) Yii::$app->request->get('categories', []) as $categoryId): ?>
+        <?= Html::hiddenInput('categories[]', $categoryId) ?>
+        <?php endforeach; ?>
+        <?= Html::hiddenInput('minPrice', Yii::$app->request->get('minPrice', 0)) ?>
+        <?= Html::hiddenInput('maxPrice', Yii::$app->request->get('maxPrice', 116000)) ?>
+        <?= Html::hiddenInput('sort', Yii::$app->request->get('sort', 'name')) ?>
+        <?= Html::hiddenInput('direction', Yii::$app->request->get('direction', 'asc')) ?>
+
         <button type="submit" class="btn btn-secondary">
             <i class="bi bi-search"></i>
         </button>

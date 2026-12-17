@@ -14,6 +14,7 @@ $this->title = 'Catalog';
         <h2>Categories</h2>
         <?= Html::beginForm(['catalog/index'], 'get', ['id' => 'filter-form',]) ?>
 
+        <?= Html::hiddenInput('search', $search ?? '') ?>
         <?= Html::hiddenInput('sort', Yii::$app->request->get('sort', 'name')) ?>
         <?= Html::hiddenInput('direction', Yii::$app->request->get('direction', 'asc')) ?>
         <div class="category-list">
@@ -60,7 +61,6 @@ $this->title = 'Catalog';
             <?= Html::hiddenInput('minPrice', $minPrice, [
                 'id' => 'min-price-input',
             ]) ?>
-
             <?= Html::hiddenInput('maxPrice', $maxPrice, [
                 'id' => 'max-price-input',
             ]) ?>
@@ -97,6 +97,7 @@ $this->title = 'Catalog';
             <?php endforeach; ?>
             <?= Html::hiddenInput('minPrice', $minPrice) ?>
             <?= Html::hiddenInput('maxPrice', $maxPrice) ?>
+            <?= Html::hiddenInput('search', $search ?? '') ?>
             <?= Html::dropDownList(
                 'sort',
                 Yii::$app->request->get('sort', 'name'),
@@ -115,6 +116,7 @@ $this->title = 'Catalog';
             <?php
             $direction = Yii::$app->request->get('direction', 'asc');
             ?>
+            <?= Html::hiddenInput('search', $search ?? '') ?>
             <?= Html::hiddenInput('direction', $direction, ['id' => 'sort-direction']) ?>
             <?= Html::button(
                 $direction === 'asc'
