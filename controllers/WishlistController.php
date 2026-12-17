@@ -9,7 +9,7 @@ class WishlistController extends Controller
     public function actionIndex()
     {
         if (Yii::$app->user->isGuest) {
-            return $this->redirect(['/site/login']);
+            return $this->redirect(['/user/security/login']);
         }
         $wishlistItems = Wishlist::find()->where(['user_id' => Yii::$app->user->id])->with('product')->all();
         return $this->render('index', [
@@ -20,7 +20,7 @@ class WishlistController extends Controller
     public function actionWishlist($id)
     {
         if (Yii::$app->user->isGuest) {
-            return $this->redirect(['/site/login']);
+            return $this->redirect(['/user/security/login']);
         }
         $userId = Yii::$app->user->id;
         $exists = Wishlist::findOne(['user_id' => $userId, 'product_id' => $id,]);

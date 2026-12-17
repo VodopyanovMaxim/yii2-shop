@@ -23,7 +23,7 @@ class CartController extends Controller
     public function actionIndex()
     {
         if (Yii::$app->user->isGuest) {
-            return $this->redirect(['/site/login']);
+            return $this->redirect(['/user/security/login']);
         }
 
         $cart = Cart::findOne(['user_id' => Yii::$app->user->id,]);
@@ -43,7 +43,7 @@ class CartController extends Controller
     public function actionAdd($id)
     {
         if (Yii::$app->user->isGuest) {
-            return $this->redirect(['/site/login']);
+            return $this->redirect(['/user/security/login']);
         }
         $product = Product::findOne($id);
         if ($product === null) {
@@ -87,7 +87,7 @@ class CartController extends Controller
     public function actionRemove($id)
     {
         if (Yii::$app->user->isGuest) {
-            return $this->redirect(['/site/login']);
+            return $this->redirect(['/user/security/login']);
         }
         $cart = Cart::findOne([
             'user_id' => Yii::$app->user->id,
@@ -114,7 +114,7 @@ class CartController extends Controller
     public function actionCheckout()
     {
         if (Yii::$app->user->isGuest) {
-            return $this->redirect(['/site/login']);
+            return $this->redirect(['/user/security/login']);
         }
         if (!Yii::$app->request->isPost) {
             throw new BadRequestHttpException('Invalid request.');
