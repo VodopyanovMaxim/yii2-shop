@@ -38,7 +38,12 @@ class CatalogController extends Controller
         if (!empty($selectedCategories)) {
             $query->andWhere(['subcategory_id' => $selectedCategories,]);
         }
+        $search = Yii::$app->request->get('search', '');
+        $search = trim($search);
         $query->andWhere(['between', 'price', $minPrice, $maxPrice]);
+        if (!empty($search)) {
+            $query->andWhere(['like', 'title', $search]);
+        }
         $products = $query->orderBy([$column => $order])->all();
         if ($sort === 'name' || $sort === 'price') {
             $availableProducts = [];
@@ -52,6 +57,7 @@ class CatalogController extends Controller
             }
             $products = array_merge($availableProducts, $outOfStockProducts);
         }
+
         return $this->render('index', [
             'categories' => $categories,
             'products' => $products,

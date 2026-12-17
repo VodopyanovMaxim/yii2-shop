@@ -49,18 +49,20 @@ $itemsLeft = [
             'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top hom-button']
         ],
     ) ?>
-    <form class="searchbar-wrap" action="#" method="get">
-        <input
-            class="searchbar"
-            type="search"
-            name="search"
-            placeholder="Search products..."
-            class="form-control"
-        >
+    
+    <?= Html::beginForm(['/catalog/index'], 'get', [
+        'class' => 'searchbar-wrap',
+    ]) ?>
+        <?= Html::textInput('search', Yii::$app->request->get('search', ''), [
+            'class' => 'searchbar',
+            'type' => 'search',
+            'placeholder' => 'Search products...',
+        ]) ?>
         <button type="submit" class="btn btn-secondary">
             <i class="bi bi-search"></i>
         </button>
-    </form>
+
+    <?= Html::endForm() ?>
 
     <?= Nav::widget(
         [
