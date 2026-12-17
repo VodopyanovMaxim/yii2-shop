@@ -23,6 +23,9 @@ $itemsLeft = [
         'label' => Html::encode(Yii::$app->user->identity?->username ?? ''),
         'url' => ['/profile/index'],
         'visible' => !Yii::$app->user->isGuest,
+        'linkOptions' => [
+            'class' => 'profile-name',
+        ],
     ],
     [
         'label' => '<i class="bi bi-door-open"></i>',
@@ -51,7 +54,7 @@ $itemsLeft = [
         [
             'brandLabel' => "Catalog",
             'brandUrl' => Yii::$app->homeUrl,
-            'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top hom-button']
+            'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top hom-button logo']
         ],
     ) ?>
 

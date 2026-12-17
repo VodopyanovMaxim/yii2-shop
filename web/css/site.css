@@ -401,6 +401,16 @@ a.desc:after {
 
 /* Catalog */
 
+.logo {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.profile-name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
 .catalog-content {
     flex: 1;
     min-width: 0;
@@ -413,6 +423,7 @@ a.desc:after {
 .category-title {
     font-weight: 600;
     margin-bottom: 8px;
+    font-size: 16px;
 }
 
 .subcategory-list {
@@ -427,6 +438,7 @@ a.desc:after {
     align-items: center;
     gap: 8px;
     cursor: pointer;
+    font-size: 15px;
 }
 
 .price-values {
@@ -792,4 +804,13 @@ h6,
 p {
     margin: 0;
     box-sizing: border-box;
+}
+
+.product-list-item > div {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+}
+
+.fs-18 {
+    font-size: 18px;
 }

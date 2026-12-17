@@ -217,8 +217,8 @@ function updatePriceRange() {
             maxSlider.value = max;
         }
     }
-    minValue.textContent = min.toLocaleString() + ' ₴';
-    maxValue.textContent = max.toLocaleString() + ' ₴';
+    minValue.textContent = min.toLocaleString("uk-UA") + ' ₴';
+    maxValue.textContent = max.toLocaleString("uk-UA") + ' ₴';
     minInput.value = min;
     maxInput.value = max;
 }
