@@ -12,14 +12,29 @@ $this->title = 'Catalog';
 <div class="two-column-page">
     <aside class="page-sidebar">
         <h2>Categories</h2>
+        <?= Html::beginForm(['catalog/index'], 'get', ['id' => 'filter-form',]) ?>
+
+        <?= Html::hiddenInput('sort', Yii::$app->request->get('sort', 'name')) ?>
+        <?= Html::hiddenInput('direction', Yii::$app->request->get('direction', 'asc')) ?>
         <div class="category-list">
             <?php foreach ($categories as $category): ?>
                 <div class="category-group">
-                    <div class="category-title"><?= Html::encode($category->name) ?></div>
+                    <div class="category-title">
+                        <?= Html::encode($category->name) ?>
+                    </div>
+
                     <div class="subcategory-list">
                         <?php foreach ($category->subcategories as $subcategory): ?>
                             <label>
-                                <input type="checkbox" name="categories[]" value="<?= $subcategory->id ?>" >
+                               <?= Html::checkbox(
+                                    'categories[]',
+                                    in_array($subcategory->id, $selectedCategories),
+                                    [
+                                        'value' => $subcategory->id,
+                                        'onchange' => 'this.form.submit()',
+                                    ]
+                                ) ?>
+
                                 <?= Html::encode($subcategory->name) ?>
                             </label>
                         <?php endforeach; ?>
@@ -29,19 +44,95 @@ $this->title = 'Catalog';
         </div>
 
         <hr>
+
         <p>Price range</p>
+
         <div class="price-filter">
             <div class="price-values">
-                <span id="min-price-value">0 ₴</span>
-                <span id="max-price-value">116000 ₴</span>
+                <span id="min-price-value">
+                    <?= number_format($minPrice, 0, '.', ' ') ?> ₴
+                </span>
+                <span id="max-price-value">
+                    <?= number_format($maxPrice, 0, '.', ' ') ?> ₴
+                </span>
             </div>
+
+            <?= Html::hiddenInput('minPrice', $minPrice, [
+                'id' => 'min-price-input',
+            ]) ?>
+
+            <?= Html::hiddenInput('maxPrice', $maxPrice, [
+                'id' => 'max-price-input',
+            ]) ?>
             <div class="range-slider">
-                <input type="range" id="min-price" min="0" max="116000" step="100" value="0">
-                <input type="range" id="max-price" min="0" max="116000" step="100" value="116000">
+                <input
+                    type="range"
+                    id="min-price"
+                    min="0"
+                    max="116000"
+                    step="100"
+                    value="<?= $minPrice ?>"
+                    onchange="this.form.submit()"
+                >
+                <input
+                    type="range"
+                    id="max-price"
+                    min="0"
+                    max="116000"
+                    step="100"
+                    value="<?= $maxPrice ?>"
+                    onchange="this.form.submit()"
+                >
             </div>
         </div>
+        <?= Html::endForm() ?>
     </aside>
 
+    <div class="w-100">
+        <?= Html::beginForm(['catalog/index'], 'get', [
+                'class' => 'd-flex gap-2 justify-content-end mb-3',
+            ]) ?>
+            <?php foreach ($selectedCategories as $categoryId): ?>
+                <?= Html::hiddenInput('categories[]', $categoryId) ?>
+            <?php endforeach; ?>
+            <?= Html::hiddenInput('minPrice', $minPrice) ?>
+            <?= Html::hiddenInput('maxPrice', $maxPrice) ?>
+            <?= Html::dropDownList(
+                'sort',
+                Yii::$app->request->get('sort', 'name'),
+                [
+                    'name' => 'Name',
+                    'price' => 'Price',
+                    'quantity' => 'Quantity',
+                ],
+                [
+                    'class' => 'form-select rounded-0',
+                    'style' => 'width: 180px;',
+                    'onchange' => 'this.form.submit()',
+                ]
+            ) ?>
+
+            <?php
+            $direction = Yii::$app->request->get('direction', 'asc');
+            ?>
+            <?= Html::hiddenInput('direction', $direction, ['id' => 'sort-direction']) ?>
+            <?= Html::button(
+                $direction === 'asc'
+                    ? '<i class="bi bi-sort-up"></i>'
+                    : '<i class="bi bi-sort-down"></i>',
+                [
+                    'class' => 'btn btn-outline-secondary rounded-0',
+                    'encode' => false,
+                    'type' => 'button',
+                    'onclick' => "
+                        const input = document.getElementById('sort-direction');
+                        input.value = input.value === 'asc' ? 'desc' : 'asc';
+                        this.form.submit();
+                    ",
+                ]
+            ) ?>
+
+        <?= Html::endForm() ?>
     <main class="catalog-content">
         <?php foreach ($products as $product): ?>
             <article class="product-card">
@@ -100,34 +191,46 @@ $this->title = 'Catalog';
             </article>
         <?php endforeach; ?>
     </main>
+    </div>
 </div>
 
 <?php
 $js = <<<'JS'
 const minSlider = document.getElementById('min-price');
 const maxSlider = document.getElementById('max-price');
-
 const minValue = document.getElementById('min-price-value');
 const maxValue = document.getElementById('max-price-value');
+const minInput = document.getElementById('min-price-input');
+const maxInput = document.getElementById('max-price-input');
 
 function updatePriceRange() {
     let min = Number(minSlider.value);
     let max = Number(maxSlider.value);
-
     if (min > max - 100) {
         if (document.activeElement === minSlider) {
-            minSlider.value = max - 100;
             min = max - 100;
+            minSlider.value = min;
         } else {
-            maxSlider.value = min + 100;
             max = min + 100;
+            maxSlider.value = max;
         }
     }
     minValue.textContent = min.toLocaleString() + ' ₴';
     maxValue.textContent = max.toLocaleString() + ' ₴';
+    minInput.value = min;
+    maxInput.value = max;
 }
+
 minSlider.addEventListener('input', updatePriceRange);
 maxSlider.addEventListener('input', updatePriceRange);
+minSlider.addEventListener('change', () => {
+    updatePriceRange();
+    document.getElementById('filter-form').submit();
+});
+maxSlider.addEventListener('change', () => {
+    updatePriceRange();
+    document.getElementById('filter-form').submit();
+});
 JS;
 $this->registerJs($js);
 ?>
